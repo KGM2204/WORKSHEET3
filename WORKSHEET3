@@ -1,0 +1,58 @@
+# 0504221071088
+# MALULEKE KG
+
+def log_inventory_entry():
+    """Function to log a single inventory entry"""
+
+    # Get user input for product details
+    product_name = input("Enter product name: ")
+    quantity = int(input("Enter quantity received: "))
+    supplier = input("Enter supplier name: ")
+    cost_per_unit = float(input("Enter cost per unit (R): "))
+
+
+    total_cost = quantity * cost_per_unit
+
+    total_cost_formatted = f"{total_cost:.2f}"
+
+    large_order_note = " (Large Order)" if total_cost > 500 else ""
+
+    log_entry = f"Product: {product_name}, Quantity: {quantity}, Supplier: {supplier}, Total Cost: R{total_cost_formatted}{large_order_note}"
+
+    print("\n" + "-" * 50)
+    print("INVENTORY LOG ENTRY:")
+    print(log_entry)
+    print("-" * 50)
+
+    with open("inventory_log.txt", "a") as file:
+        file.write(log_entry + "\n")
+
+    print("\n✓ Entry has been saved to inventory_log.txt")
+
+    binary_total = bin(int(total_cost))
+    print(f"Binary representation of total cost: {binary_total}")
+
+    return True
+
+
+def main():
+    print("=" * 50)
+    print("BIG WIG ELECTRONICS - INVENTORY LOGGING SYSTEM")
+    print("=" * 50)
+
+    while True:
+        print("\n--- New Inventory Entry ---")
+        log_inventory_entry()
+
+        # Ask if user wants to add another entry
+        another = input("\nAdd another entry? (y/n): ").lower()
+        if another != 'y':
+            break
+
+    print("\n" + "=" * 50)
+    print("Thank you for using the Inventory Logging System!")
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    main()
